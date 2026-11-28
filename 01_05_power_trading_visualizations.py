@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 import logging
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -93,7 +95,7 @@ def create_01_main(plot: bool = False):
         ax2.set_ylabel("Average Load (MW)", fontsize=10)
         ax2.legend(loc="upper right", frameon=False, fontsize=9)
         ax2.set_xticks(range(0, 24, 3))
-        signalplot.save("01_load_forecasting_main.png")
+        plt.savefig("01_load_forecasting_main.png")
     logger.info("✓ Created: 01_load_forecasting_main.png")
 
 
@@ -127,7 +129,7 @@ def create_01_accuracy(plot: bool = False):
         ax2.set_title("Forecast Error Distribution", fontsize=12, fontweight="bold", loc="left")
         ax2.set_xlabel("Forecast Error (MW)", fontsize=10)
         ax2.set_ylabel("Frequency", fontsize=10)
-        signalplot.save("01_load_forecasting_accuracy.png")
+        plt.savefig("01_load_forecasting_accuracy.png")
     logger.info("✓ Created: 01_load_forecasting_accuracy.png")
 
 
@@ -195,7 +197,7 @@ def create_02_main(plot: bool = False):
         ax2.set_xlabel("Hour", fontsize=10)
         ax2.set_ylabel("Spread ($/MWh)", fontsize=10)
         ax2.legend(loc="upper left", frameon=False, fontsize=9)
-        signalplot.save("02_lmp_analysis_main.png")
+        plt.savefig("02_lmp_analysis_main.png")
     logger.info("✓ Created: 02_lmp_analysis_main.png")
 
 
@@ -301,7 +303,7 @@ def create_03_main(plot: bool = False):
         ax2.set_xlabel("Hour of Day", fontsize=10)
         ax2.set_ylabel("Marginal Cost ($/MWh)", fontsize=10)
         ax2.set_xticks(range(0, 24, 3))
-        signalplot.save("03_generation_dispatch_main.png")
+        plt.savefig("03_generation_dispatch_main.png")
     logger.info("✓ Created: 03_generation_dispatch_main.png")
 
 
@@ -354,7 +356,7 @@ def create_04_main(plot: bool = False):
         ax2.set_xlabel("Spot Price ($/MWh)", fontsize=10)
         ax2.set_ylabel("Profit/Loss ($/MWh)", fontsize=10)
         ax2.legend(loc="upper right", frameon=False, fontsize=9)
-        signalplot.save("04_power_options_main.png")
+        plt.savefig("04_power_options_main.png")
     logger.info("✓ Created: 04_power_options_main.png")
 
 
@@ -434,7 +436,7 @@ def create_05_main(plot: bool = False):
         ax2.set_yticks(y_pos)
         ax2.set_yticklabels(categories, fontsize=10)
         ax2.set_xlim(0, 60)
-        signalplot.save("05_risk_management_main.png")
+        plt.savefig("05_risk_management_main.png")
     logger.info("✓ Created: 05_risk_management_main.png")
 
 
@@ -443,7 +445,6 @@ def create_05_main(plot: bool = False):
 
 def main():
     """Generate all visualizations for blogs 01-05."""
-    signalplot.apply(font_family="serif")
     logger.info("POWER TRADING BLOGS (01-05) - VISUALIZATION GENERATION")
     logger.info()
     logger.info("Creating visualizations...")
